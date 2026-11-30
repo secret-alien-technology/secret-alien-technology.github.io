@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EFA 0.6.0</title>
+<meta name="description" content="Two methods that keep an AI coding agent from saying &quot;done&quot; when it is not. A minimal open cut of a larger closed technology, published to be tested and challenged.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EFA 0.6.0">
+<meta property="og:description" content="AI writes the code. Who checks that it is really done? Two methods, first numbers, open for testing.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="EFA 0.6.0">
+<meta name="twitter:description" content="AI writes the code. Who checks that it is really done? Two methods, first numbers, open for testing.">
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #111111;
+    --soft: #5f5f5f;
+    --line: #e4e4e4;
+    --code-bg: #f6f6f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f0f0f;
+      --ink: #ededed;
+      --soft: #9a9a9a;
+      --line: #2a2a2a;
+      --code-bg: #181818;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 72px 20px 56px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--soft);
+  }
+  .lead {
+    margin: 20px 0 0;
+    font-size: 34px;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .sub {
+    margin: 16px 0 0;
+    font-size: 19px;
+    color: var(--soft);
+  }
+  section {
+    margin-top: 56px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    margin: 0 0 16px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--soft);
+  }
+  h3 {
+    margin: 24px 0 6px;
+    font-size: 19px;
+    font-weight: 600;
+  }
+  p { margin: 0 0 14px; }
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 4px 0 24px;
+  }
+  .fig b {
+    display: block;
+    font-size: 30px;
+    line-height: 1.1;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .fig span {
+    display: block;
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--soft);
+  }
+  ul { margin: 0 0 14px; padding-left: 20px; }
+  li { margin-bottom: 8px; }
+  pre {
+    margin: 8px 0 14px;
+    padding: 14px 16px;
+    background: var(--code-bg);
+    border-radius: 6px;
+    overflow-x: auto;
+    font: 13.5px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .note { font-size: 15px; color: var(--soft); }
+  footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--soft);
+  }
+  @media (max-width: 520px) {
+    main { padding-top: 48px; }
+    .lead { font-size: 27px; }
+    .figures { grid-template-columns: 1fr; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <h1>EFA 0.6.0</h1>
+  <p class="lead">AI writes the code. Who checks that it is really done?</p>
+  <p class="sub">Two methods that keep an AI coding agent from saying "done" when it is not.</p>
+
+  <section>
+    <h2>The problem</h2>
+    <p>AI agents now build whole products. They also report "done" when the product does not work the way its owner will see it.</p>
+    <p>The spec sits in a separate document, drifts away from the code, and nobody checks it. The owner finds the gaps at the very end, when they cost the most.</p>
+  </section>
+
+  <section>
+    <h2>Two methods</h2>
+    <h3>1. Reverse screens</h3>
+    <p>The product is built backward, from its final screens. Before any code, the agent shows one frame per screen and the owner says "yes". Every measure of done is a path on those screens: "I open, I press, I see". Acceptance walks the same path.</p>
+    <h3>2. Cell spec</h3>
+    <p>The spec lives inside the code. Every file carries a short header: what it closes, what goes in and out, what it uses, where its test is. One script checks the headers against the real code and runs the tests. The script sets the status, never the agent.</p>
+    <p>The screens fix what "done" means. The checker will not say "done" until every measure is closed by code whose tests pass.</p>
+  </section>
+
+  <section>
+    <h2>What it looks like</h2>
+    <p>The agent swaps a real test for an empty stub and reports "done". The checker disagrees:</p>
+<pre>TEST FAILS test/u2.4.test.mjs: no real passing test in it
+Measures closed: 11/12 (open: M-5)
+Next: U2.4 Monthly report — test fails</pre>
+  </section>
+
+  <section>
+    <h2>First numbers</h2>
+    <div class="figures">
+      <div class="fig"><b>4 → 0</b><span>owner's corrections at acceptance, median, with the "Is this it?" gate</span></div>
+      <div class="fig"><b>19 / 20</b><span>planted structural lies caught, no false alarms on 5 clean cases</span></div>
+      <div class="fig"><b>+37.5%</b><span>agent actions on a 14-file project, same accuracy</span></div>
+    </div>
+    <ul>
+      <li>The gate costs 43.7% more agent actions. 3 runs with it and 3 without, one product, a simulated owner.</li>
+      <li>The checker caught 0 of 6 semantic lies, where the code does something other than its header says. That is the job of tests and of the owner. The 19 of 20 is from an earlier version; the one it missed is fixed.</li>
+      <li>Cell tests caught 3 of 10 visual breakages. Looking at the screen is still the owner's job.</li>
+    </ul>
+    <p class="note">Small internal runs: one author, one model. Early signals, not proof. That is exactly why it is being opened for testing.</p>
+  </section>
+
+  <section>
+    <h2>What EFA is</h2>
+    <p>EFA 0.6.0 is about 0.1% of the main technology, cut out of it specifically for open access. MIT license, no dependencies, Node 18 or newer. It is meant for coding agents that read an AGENTS.md instructions file.</p>
+    <p>It is published to be tested and challenged. The main technology stays closed.</p>
+  </section>
+
+  <section>
+    <h2>Looking for</h2>
+    <ul>
+      <li>Partners who can put EFA in front of teams that build with AI agents.</li>
+      <li>An investor for a crypto exchange built on about 1% of the main technology. From $100,000; terms are discussed in person.</li>
+    </ul>
+    <p>To talk, reply where you got this link.</p>
+  </section>
+
+  <footer>EFA 0.6.0 · secret alien technology · 2026</footer>
+
+</main>
+</body>
+</html>
